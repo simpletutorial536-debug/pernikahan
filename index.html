@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Digital - Jawa Elegan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --dark-bg: #120a07;
+            --maroon-dark: #2a0808;
+            --card-bg: rgba(20, 10, 8, 0.85);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #e0e0e0;
+            font-family: 'Montserrat', sans-serif;
+            background-image: radial-gradient(circle at center, #2a1508 0%, #0d0503 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: linear-gradient(180deg, #1f0b05 0%, #120502 100%);
+            border-left: 2px solid var(--gold-primary);
+            border-right: 2px solid var(--gold-primary);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+            position: relative;
+            overflow: hidden;
+            padding: 40px 20px;
+        }
+
+        /* Ukiran Bingkai Atas & Bawah */
+        .frame-border {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 15px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+            opacity: 0.5;
+        }
+        .frame-top { top: 0; }
+        .frame-bottom { bottom: 0; }
+
+        /* Wayang Samping */
+        .wayang {
+            position: absolute;
+            width: 120px;
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .wayang-left { left: -20px; top: 150px; }
+        .wayang-right { right: -20px; top: 150px; transform: scaleX(-1); }
+
+        /* Header / Judul Nama */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        .header h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2rem;
+            color: var(--gold-primary);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Frame Foto Pengantin */
+        .photo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        .photo-frame {
+            position: relative;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--gold-primary), #8b5a2b, var(--gold-primary));
+            border-radius: 40px 8px 40px 8px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.7);
+        }
+        .photo-frame img {
+            width: 260px;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 32px 4px 32px 4px;
+            display: block;
+        }
+
+        /* Divider Hiasan Jawa */
+        .divider {
+            text-align: center;
+            color: var(--gold-primary);
+            font-size: 1.2rem;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .divider::before, .divider::after {
+            content: "";
+            height: 1px;
+            width: 60px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary));
+        }
+        .divider::after {
+            background: linear-gradient(90deg, var(--gold-primary), transparent);
+        }
+
+        /* Seksi Konten */
+        .section {
+            text-align: center;
+            margin-bottom: 35px;
+            position: relative;
+            z-index: 2;
+            padding: 0 15px;
+        }
+        .section-title {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-light);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #cccccc;
+        }
+
+        /* Acara / Event Grid */
+        .event-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .event-card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 15px 10px;
+            border-radius: 8px;
+        }
+        .event-card h4 {
+            color: var(--gold-primary);
+            font-family: 'Cinzel', serif;
+            margin-bottom: 8px;
+        }
+
+        /* Seksi QRIS Gift */
+        .qris-card {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--gold-primary);
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 380px;
+            margin: 20px auto 0 auto;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        .qris-card h4 {
+            color: var(--gold-light);
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        .qris-card p.nmid {
+            font-size: 0.8rem;
+            color: var(--gold-primary);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        .qris-img-container {
+            background: #ffffff;
+            padding: 12px;
+            border-radius: 8px;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .qris-img-container img {
+            width: 220px;
+            height: auto;
+            display: block;
+        }
+
+        /* Form RSVP */
+        .rsvp-form {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .form-group {
+            margin-bottom: 12px;
+            text-align: left;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid var(--gold-primary);
+            color: #fff;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 15px 0;
+            font-size: 0.85rem;
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, var(--gold-primary), #996515);
+            color: #000;
+            font-weight: 600;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            width: 100%;
+            transition: 0.3s;
+        }
+        .btn-submit:hover {
+            background: linear-gradient(135deg, #f3e5ab, var(--gold-primary));
+        }
+
+        /* Floating Music Button */
+        .music-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold-primary), #8b5a2b);
+            border: 2px solid var(--gold-light);
+            border-radius: 50%;
+            color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+            z-index: 999;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        /* Hidden Iframe YouTube */
+        #music-player {
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            font-size: 1rem;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        @media (max-width: 500px) {
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            .wayang {
+                width: 80px;
+            }
+            .qris-img-container img {
+                width: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tombol Musik Melayang -->
+    <button class="music-btn" id="musicToggle" onclick="toggleMusic()">
+        <span id="musicIcon">🎵</span>
+    </button>
+
+    <!-- YouTube Iframe API Player (Sadewok - Kabagyan) -->
+    <iframe id="music-player" 
+            src="https://www.youtube.com/embed/3HjPJTkSCFU?enablejsapi=1&autoplay=1&loop=1&playlist=3HjPJTkSCFU" 
+            allow="autoplay">
+    </iframe>
+
+    <div class="container">
+        <div class="frame-border frame-top"></div>
+        <div class="frame-border frame-bottom"></div>
+
+        <!-- Silhouette Wayang -->
+        <svg class="wayang wayang-left" viewBox="0 0 100 200" fill="#d4af37">
+            <path d="M50 0 C20 40 10 70 30 110 C0 140 20 190 50 200 C80 190 100 140 70 110 C90 70 80 40 50 0 Z"/>
+        </svg>
+        <svg class="wayang wayang-right" viewBox="0 0 100 200" fill="#d4af37">
+            <path d="M50 0 C20 40 10 70 30 110 C0 140 20 190 50 200 C80 190 100 140 70 110 C90 70 80 40 50 0 Z"/>
+        </svg>
+
+        <!-- Header -->
+        <div class="header">
+            <h1>Bagus & Sekar</h1>
+        </div>
+
+        <!-- Foto Pengantin -->
+        <div class="photo-container">
+            <div class="photo-frame">
+                <!-- Ganti nama file foto pengantin di sini -->
+                <img src="foto-pengantin.jpg" alt="Foto Pengantin">
+            </div>
+        </div>
+
+        <!-- Judul Acara -->
+        <div class="section">
+            <h2 class="subtitle">Walimatul 'Ursy - The Wedding of Bagus & Sekar</h2>
+        </div>
+
+        <div class="divider">❖</div>
+
+        <!-- The Happy Couple -->
+        <div class="section">
+            <h3 class="section-title">The Happy Couple</h3>
+            <p>Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah semoga perikatan pernikahan ini terjalin penuh keberkahan dan kebahagiaan.</p>
+        </div>
+
+        <div class="divider">❖</div>
+
+        <!-- Tanggal & Lokasi Acara -->
+        <div class="section">
+            <h3 class="section-title">The Event</h3>
+            <div class="event-grid">
+                <div class="event-card">
+                    <h4>Akad Nikah</h4>
+                    <p>Sabtu, 26 Oktober 2026<br>09:00 WIB</p>
+                    <p style="font-size: 0.8rem; margin-top: 5px; color: var(--gold-light);">Puri Ageng Hall, Solo</p>
+                </div>
+                <div class="event-card">
+                    <h4>Resepsi</h4>
+                    <p>Sabtu, 26 Oktober 2026<br>11:00 - 15:00 WIB</p>
+                    <p style="font-size: 0.8rem; margin-top: 5px; color: var(--gold-light);">Puri Ageng Hall, Solo</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider">❖</div>
+
+        <!-- Wedding Gift & Barcode QRIS -->
+        <div class="section">
+            <h3 class="section-title">Wedding Gift</h3>
+            <p>Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika Anda ingin memberi hadiah, dapat dikirimkan melalui scan QRIS / Amplop Digital di bawah ini:</p>
+            
+            <div class="qris-card">
+                <h4>BOLO DEWE CENTER</h4>
+                <p class="nmid">NMID : ID1026513619555</p>
+                <div class="qris-img-container">
+                    <!-- Ganti 'qris-barcode.png' dengan nama file gambar QRIS Anda -->
+                    <img src="qris-barcode.png" alt="QRIS BOLO DEWE CENTER">
+                </div>
+                <p style="font-size: 0.8rem; margin-top: 10px; color: #aaaaaa;">Mendukung DANA, OVO, GoPay, ShopeePay & M-Banking</p>
+            </div>
+        </div>
+
+        <div class="divider">❖</div>
+
+        <!-- Form RSVP -->
+        <div class="section">
+            <h3 class="section-title">RSVP</h3>
+            <p style="margin-bottom: 15px;">Mohon konfirmasi kehadiran Anda:</p>
+            
+            <form class="rsvp-form" onsubmit="submitRSVP(event)">
+                <div class="form-group">
+                    <input type="text" placeholder="Nama Lengkap" required>
+                </div>
+                <div class="form-group">
+                    <input type="number" placeholder="Jumlah Tamu" min="1" max="5" required>
+                </div>
+                <div class="radio-group">
+                    <label><input type="radio" name="attendance" value="Hadir" checked> Akan Hadir</label>
+                    <label><input type="radio" name="attendance" value="Tidak Hadir"> Halangan Hadir</label>
+                </div>
+                <button type="submit" class="btn-submit">Kirim Konfirmasi</button>
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>We would be honored by your presence</p>
+        </div>
+    </div>
+
+    <!-- Script Kontrol Pemutar Musik YouTube -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        let player;
+        let isPlaying = false;
+
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('music-player', {
+                events: {
+                    'onReady': onPlayerReady
+                }
+            });
+        }
+
+        function onPlayerReady(event) {
+            document.body.addEventListener('click', function() {
+                if(!isPlaying) {
+                    player.playVideo();
+                    isPlaying = true;
+                    document.getElementById('musicIcon').innerText = '⏸️';
+                }
+            }, { once: true });
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                player.pauseVideo();
+                document.getElementById('musicIcon').innerText = '🎵';
+                isPlaying = false;
+            } else {
+                player.playVideo();
+                document.getElementById('musicIcon').innerText = '⏸️';
+                isPlaying = true;
+            }
+        }
+
+        function submitRSVP(event) {
+            event.preventDefault();
+            alert('Terima kasih atas konfirmasi kehadiran Anda!');
+        }
+    </script>
+</body>
+</html>
